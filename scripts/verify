@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Fast gate that Claude Code runs before a session can finish: `make check`
+# (ruff lint + format check, mypy, pytest), the same steps as CI's lint,
+# type-check and test jobs. The full check before a PR is the same `make check`.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+uv sync --frozen --extra dev
+make check
