@@ -1,5 +1,10 @@
 # SpotifyForge
 
+SpotifyForge is a Python CLI and MCP server that sorts your Spotify Liked
+Songs into genre playlists, each sequenced by key and tempo so it flows. It is
+for anyone whose liked songs have outgrown their playlists. Made by
+[Lorenzo Scaturchio](https://lscaturchio.xyz).
+
 I wrote this to turn my 3,001 liked songs into genre playlists. Spotify tags
 genres on artists, not tracks, so the first pass unions every credited
 artist's genres onto each liked track; that library carried 421 distinct
