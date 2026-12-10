@@ -1,0 +1,4 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>gr8monk3ys/merge-gate:renovate-fleet"]
+}

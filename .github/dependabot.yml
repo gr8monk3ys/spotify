@@ -1,12 +1,13 @@
-# Dependabot retune 2026-09-10: this repo is deployed, so version updates stay on,
-# but monthly with a small PR cap. Security updates are a repo setting and unaffected.
+# Renovate pilot 2026-12-10: version updates come from Renovate (renovate.json).
+# `open-pull-requests-limit: 0` turns Dependabot version updates off here so two
+# bots do not open the same bump. Security updates are a repo setting and stay on.
 version: 2
 updates:
 - package-ecosystem: github-actions
   directory: /
   schedule:
     interval: monthly
-  open-pull-requests-limit: 3
+  open-pull-requests-limit: 0
   groups:
     github_actions_updates:
       patterns:
