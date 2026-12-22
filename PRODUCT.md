@@ -64,7 +64,7 @@ Fraunces for headings, Instrument Sans for reading, IBM Plex Mono for labels.
 - The live library: about 3,000 liked songs, 2,662 unique after collapsing
   editions, 388 distinct genres.
 - 753 songs had no Spotify genre; MusicBrainz classified 424 of them.
-- The repository: about 600 tests against an in-memory Spotify API.
+- The repository: its test suite runs against an in-memory Spotify API.
 - No testimonials, users, or usage figures exist. None may be invented.
 
 ## Product Principles

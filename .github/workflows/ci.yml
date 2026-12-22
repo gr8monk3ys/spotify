@@ -32,6 +32,9 @@ jobs:
       - name: Run ruff format check
         run: ruff format --check .
 
+      - name: Agent ratchet (suppressions, TODOs, guide length)
+        run: python3 scripts/agent_ratchet.py
+
   type-check:
     name: Type Check
     runs-on: ubuntu-latest
