@@ -1,6 +1,6 @@
-.PHONY: check lint typecheck test
+.PHONY: check lint typecheck test ratchet
 
-check: lint typecheck test
+check: lint typecheck test ratchet
 
 lint:
 	uv run ruff check .
@@ -11,3 +11,6 @@ typecheck:
 
 test:
 	uv run pytest -q
+
+ratchet:
+	python3 scripts/agent_ratchet.py

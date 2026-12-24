@@ -15,17 +15,28 @@ Neither check talks to Spotify, so no `.env` or login is needed.
    # SpotifyForge version 0.1.0
    ```
 
-3. MCP server answers over stdio (it exits when stdin closes, so there is nothing to stop):
+3. MCP server answers over stdio. Use the SDK's client: piping raw JSON-RPC into
+   the server closes stdin early and sometimes drops the `tools/list` reply.
 
    ```bash
-   printf '%s\n' \
-     '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"verify","version":"0"}}}' \
-     '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
-     '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
-     | uv run spotifyforge mcp \
-     | jq -c 'if .id==1 then .result.serverInfo else [.result.tools[].name] end'
-   # {"name":"spotifyforge","version":""}
-   # ["liked_genres","search_liked","records_vs_streams","list_playlists","get_playlist","create_playlist","deduplicate_playlist","plan_catalogue_preview","audience_stats","top_tracks","recently_played","listening_history","playlist_usage_report","upcoming_shows","liked_vs_played_report"]
+   uv run python - <<'PY'
+   import asyncio
+
+   from mcp import ClientSession, StdioServerParameters
+   from mcp.client.stdio import stdio_client
+
+
+   async def main():
+       server = StdioServerParameters(command="spotifyforge", args=["mcp"])
+       async with stdio_client(server) as streams, ClientSession(*streams) as s:
+           print((await s.initialize()).server_info.name)
+           print([t.name for t in (await s.list_tools()).tools])
+
+
+   asyncio.run(main())
+   PY
+   # spotifyforge
+   # ['liked_genres', 'search_liked', 'records_vs_streams', 'list_playlists', 'get_playlist', 'create_playlist', 'deduplicate_playlist', 'plan_catalogue_preview', 'audience_stats', 'top_tracks', 'recently_played', 'listening_history', 'playlist_usage_report', 'upcoming_shows', 'liked_vs_played_report']
    ```
 
    A tool you added or renamed must appear in that list.
