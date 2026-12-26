@@ -15,18 +15,18 @@ first forged playlist held "Lamento Boliviano" twice under two track IDs
 (album cut and remaster), and collapsing edition variants removed 377
 duplicates, 12.5% of the library.
 
-The tests are the part I would point to. `tests/fake_spotify.py` is an
-in-memory Spotify Web API served through `httpx.MockTransport`, so the real
-tekore client builds every request and parses every response; nothing in
-`spotifyforge` is mocked. The fake rejects any bearer token it did not issue,
-which is what proves OAuth exchange, token refresh and storage work end to
-end. The 600 tests run in under a minute with no network.
-`tests/test_core/test_curation.py` records the decisions that came out of
-real data: an ASCII-only title normaliser flattened every CASIOPEA title to
-`""` and merged the whole catalogue into one track, so CJK titles are kept
-distinct while `四面道歌 - 2019 Remastering` still collapses; `(Reprise)` and
-`(Part 2)` are different songs, `(Remastered)` is not; and `--exclusive`
-files a track under its rarest genre rather than the umbrella one.
+The tests run offline. `tests/fake_spotify.py` is an in-memory Spotify Web API
+served through `httpx.MockTransport`, so the real tekore client builds every
+request and parses every response; nothing in `spotifyforge` is mocked. The
+fake rejects any bearer token it did not issue, which is what proves OAuth
+exchange, token refresh and storage work end to end. The 600 tests run in
+under a minute with no network. `tests/test_core/test_curation.py` records the
+decisions that came out of real data: an ASCII-only title normaliser flattened
+every CASIOPEA title to `""` and merged the whole catalogue into one track, so
+CJK titles are kept distinct while `四面道歌 - 2019 Remastering` still collapses;
+`(Reprise)` and `(Part 2)` are different songs, `(Remastered)` is not; and
+`--exclusive` files a track under its rarest genre rather than the umbrella
+one.
 
 Spotify withdrew `GET /v1/audio-features` for new apps, so tempo and key come
 from Deezer and AcousticBrainz, looked up by ISRC (`core/audio_features.py`).
